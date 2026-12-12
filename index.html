@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e6b5c">
+<title>مواعيد وتذكير — كوافير الأناقة</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#eae5e0;color:#1c1a19;
+    font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.65;
+  }
+  button{font-family:inherit}
+  .app{max-width:420px;margin:0 auto;min-height:100vh;background:#f7f4f1;padding-bottom:92px;position:relative;overflow-x:hidden}
+
+  /* ===== الهيدر ===== */
+  .top{background:linear-gradient(180deg,#0e6b5c,#0a564a);color:#fff;padding:16px;display:flex;align-items:center;gap:10px;border-radius:0 0 22px 22px}
+  .brand-logo{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:21px;flex:none}
+  .brand-name{margin:0;font-size:17px;font-weight:700;line-height:1.4}
+  .brand-sub{margin:0;font-size:12px;color:rgba(255,255,255,.82)}
+  .demo-badge{margin-inline-start:auto;font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600}
+
+  .view{padding:14px 14px 10px}
+
+  /* ===== عناوين ===== */
+  .screen-title{margin:2px 4px 2px;font-size:19px;font-weight:700}
+  .screen-sub{margin:0 4px 14px;font-size:13px;color:#6b6462}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:16px 4px 8px}
+  .sec-head h2{margin:0;font-size:15px;font-weight:700}
+  .link-btn{background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:#0e6b5c;padding:6px 4px;cursor:pointer;min-height:36px}
+
+  /* ===== كروت ===== */
+  .card{background:#fff;border:1px solid #efe9e4;border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(28,26,25,.04)}
+  .hero{background:#fff;border:1px solid #efe9e4;border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1px 1fr;gap:12px;align-items:center;box-shadow:0 1px 2px rgba(28,26,25,.04)}
+  .hero-sep{width:1px;height:38px;background:#efe9e4;justify-self:center}
+  .hero-num{font-size:21px;font-weight:700;line-height:1.25}
+  .hero-lbl{font-size:12px;color:#6b6462}
+
+  /* ===== كارت الميعاد ===== */
+  .apt{background:#fff;border:1px solid #efe9e4;border-radius:16px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;margin-bottom:10px;box-shadow:0 1px 2px rgba(28,26,25,.03)}
+  .apt-time{background:#eef6f3;color:#0b5347;border-radius:11px;padding:7px 9px;font-size:12px;font-weight:700;align-self:start;white-space:nowrap;text-align:center;line-height:1.5}
+  .apt-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .apt-name{font-weight:700;font-size:15px}
+  .apt-meta{font-size:13px;color:#6b6462}
+  .apt-phone{font-size:13px;margin-top:1px}
+  .apt-phone a{color:#0e6b5c;text-decoration:none;font-weight:600;letter-spacing:.2px}
+  .tag{font-size:11px;color:#8a5203;background:#fdf1dd;border-radius:999px;padding:1px 7px;margin-inline-start:6px;font-weight:600}
+  .apt-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+
+  .chip{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .st-booked{background:#edf1f4;color:#41505f}
+  .st-arrived{background:#fdf1dd;color:#8a5203}
+  .st-done{background:#e6f4ec;color:#1f7a4d}
+  .st-cancel{background:#fdeceb;color:#b3261e}
+
+  /* ===== أزرار ===== */
+  .btn{font-size:13px;font-weight:600;min-height:38px;padding:6px 13px;border-radius:10px;border:1px solid #dcd5cf;background:#fff;color:#1c1a19;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:#0e6b5c;border-color:#0e6b5c;color:#fff}
+  .btn-ghost{color:#b3261e;border-color:#f0cfcc}
+  .btn-wa{background:#e6f4ec;border-color:#bfe2ce;color:#12603c}
+  .btn-block{width:100%;min-height:48px;font-size:15px;margin-top:4px}
+  .btn-link{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+  /* ===== الفورم ===== */
+  .field{display:block;margin-bottom:12px}
+  .field > span{display:block;font-size:12px;font-weight:700;color:#6b6462;margin-bottom:4px}
+  .field input,.field select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #dcd5cf;border-radius:10px;background:#fff;color:#1c1a19;min-height:46px}
+  .field input:focus,.field select:focus{outline:2px solid #0e6b5c;outline-offset:1px}
+  .err{color:#b3261e;background:#fdeceb;border:1px solid #f3d3d0;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 10px}
+
+  /* ===== نجاح ===== */
+  .ok-card{background:#e9f6ee;border:1px solid #bfe2ce;border-radius:16px;padding:14px;margin-top:14px}
+  .ok-head{display:flex;align-items:center;gap:8px;font-weight:700;color:#14603a;margin-bottom:6px}
+  .ok-check{width:22px;height:22px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+  .ok-line{font-size:14px;color:#20503a}
+
+  /* ===== واتساب ===== */
+  .wa-card{background:#fff;border:1px solid #efe9e4;border-radius:16px;margin-top:12px;overflow:hidden}
+  .wa-head{background:#075e54;color:#fff;font-size:12px;font-weight:700;padding:9px 12px;display:flex;align-items:center;gap:6px}
+  .wa-body{background:#e7f6ea;border:1px solid #d3ebd8;border-radius:14px;margin:10px;padding:11px 12px;white-space:pre-wrap;font-size:13.5px;line-height:1.95;color:#1c2a20}
+  .wa-acts{display:flex;gap:8px;padding:0 10px 12px}
+  .wa-acts .btn{flex:1;min-height:44px}
+  .remind-list{display:flex;flex-direction:column;gap:8px}
+  .remind-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #efe9e4;border-radius:14px;padding:10px 12px}
+  .remind-row .rn{font-weight:700;font-size:14px}
+  .remind-row .rt{font-size:12px;color:#6b6462}
+  .remind-row .sp{margin-inline-start:auto;display:flex;gap:6px}
+
+  /* ===== شيبس ===== */
+  .chips{display:flex;gap:8px;margin-bottom:12px}
+  .chip-btn{flex:1;min-height:42px;border-radius:12px;border:1px solid #dcd5cf;background:#fff;font-size:13px;font-weight:700;color:#4a4442;cursor:pointer}
+  .chip-btn.on{background:#0e6b5c;border-color:#0e6b5c;color:#fff}
+
+  /* ===== سلوتس ===== */
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{min-height:46px;border-radius:12px;border:1px solid #dcd5cf;background:#fff;font-size:13px;font-weight:700;color:#1c1a19;cursor:pointer}
+  .slot.taken{color:#aaa39f;background:#f4f1ee;border-color:#eae4df;text-decoration:line-through;cursor:not-allowed}
+  .slot.sel{background:#0e6b5c;border-color:#0e6b5c;color:#fff}
+
+  /* ===== ملخص ===== */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#fff;border:1px solid #efe9e4;border-radius:16px;padding:12px}
+  .stat .v{font-size:20px;font-weight:700;line-height:1.3}
+  .stat .l{font-size:12px;color:#6b6462}
+  .stat.money{grid-column:1 / -1;background:#0e6b5c;border-color:#0e6b5c;color:#fff}
+  .stat.money .l{color:rgba(255,255,255,.82)}
+  .svc-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2eeea;font-size:14px}
+  .svc-row:last-child{border-bottom:0}
+  .svc-row .sp{margin-inline-start:auto;font-weight:700}
+
+  /* ===== التابات ===== */
+  .tabs{position:fixed;inset-inline:0;bottom:0;max-width:420px;margin:0 auto;background:#fff;border-top:1px solid #ece6e1;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 2px 10px;z-index:30}
+  .tab{background:none;border:0;font-size:11px;font-weight:700;color:#948d89;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0;cursor:pointer}
+  .tab .ico{width:34px;height:26px;display:grid;place-items:center;border-radius:999px}
+  .tab svg{width:21px;height:21px}
+  .tab.on{color:#0e6b5c}
+  .tab.on .ico{background:#e6f2ee}
+
+  /* ===== توست ===== */
+  .toast{position:fixed;bottom:112px;left:50%;transform:translate(-50%,12px);background:#1c1a19;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;transition:.22s;pointer-events:none;z-index:40;max-width:320px;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .warn{background:#fdeceb;border:1px solid #f3d3d0;color:#8a1f18;border-radius:14px;padding:10px 12px;font-size:13px;margin:0 4px 12px;line-height:1.7}
+  .empty{background:#fff;border:1px dashed #dcd5cf;border-radius:16px;padding:22px 14px;text-align:center;color:#6b6462;font-size:14px}
+  .hint{font-size:12px;color:#8b8481;margin:10px 4px 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 18M8.2 16.4 20 6"/></svg>
+    </div>
+    <div>
+      <h1 class="brand-name" id="shopName">كوافير الأناقة</h1>
+      <p class="brand-sub" id="brandDate">—</p>
+    </div>
+    <span class="demo-badge">ديمو</span>
+  </header>
+
+  <main class="view" id="view"></main>
+  <nav class="tabs" id="tabs" aria-label="شاشات التطبيق"></nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   إعدادات المحل — غيّر الاسم والرقم والخدمات من هنا
+   ============================================================ */
+var SHOP = {
+  name: 'كوافير الأناقة',
+  phone: '01012345678',
+  openHour: 10,   // من ١٠ الصبح
+  closeHour: 20,  // لحد ٨ بالليل
+  slotMins: 30
+};
+
+var SERVICES = [
+  { id:'hair',  name:'قص شعر',    price:80  },
+  { id:'beard', name:'حلاقة دقن', price:40  },
+  { id:'both',  name:'شعر ودقن',  price:110 },
+  { id:'mask',  name:'ماسك ووش',  price:60  },
+  { id:'dye',   name:'صبغة',      price:150 }
+];
+
+/* ============================ أدوات ============================ */
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function ar(x){ return String(x).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function digits(s){ return String(s||'').replace(/[^\d٠-٩]/g,'').replace(/[٠-٩]/g, function(d){ return String(AR.indexOf(d)); }); }
+
+var WEEK = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function isoOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+var NOW = new Date();
+var TODAY = isoOf(NOW);
+function dayISO(n){ var p = TODAY.split('-').map(Number); var d = new Date(p[0], p[1]-1, p[2]); d.setDate(d.getDate()+n); return isoOf(d); }
+function parseISO(s){ var p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function dateLabel(s){ var d = parseISO(s); return WEEK[d.getDay()]+' '+ar(d.getDate())+' '+MONTHS[d.getMonth()]; }
+function shortDay(s){
+  if(s === TODAY) return 'النهاردة';
+  if(s === dayISO(1)) return 'بكرة';
+  if(s === dayISO(2)) return 'بعد بكرة';
+  return dateLabel(s);
+}
+function timeLabel(t){
+  var p = t.split(':').map(Number), h = p[0], m = p[1];
+  var suf = h < 12 ? 'ص' : 'م';
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return ar(h12)+':'+ar(pad(m))+' '+suf;
+}
+
+var ST = {
+  booked:    { label:'جاي',  cls:'st-booked'  },
+  arrived:   { label:'جه',   cls:'st-arrived' },
+  done:      { label:'خلص',  cls:'st-done'    },
+  cancelled: { label:'ملغي', cls:'st-cancel'  }
+};
+
+function service(id){ for(var i=0;i<SERVICES.length;i++){ if(SERVICES[i].id===id) return SERVICES[i]; } return SERVICES[0]; }
+function byTime(a,b){ return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }
+
+function allSlots(){
+  var out = [], h = SHOP.openHour, m = 0;
+  while(h < SHOP.closeHour){
+    out.push(pad(h)+':'+pad(m));
+    m += SHOP.slotMins;
+    if(m >= 60){ m -= 60; h++; }
+  }
+  return out;
+}
+function takenFor(dateISO){
+  var s = {};
+  for(var i=0;i<S.appointments.length;i++){
+    var a = S.appointments[i];
+    if(a.date === dateISO && a.status !== 'cancelled') s[a.time] = true;
+  }
+  return s;
+}
+function freeSlots(dateISO){
+  var taken = takenFor(dateISO);
+  return allSlots().filter(function(t){ return !taken[t]; });
+}
+
+/* ============================ التخزين ============================ */
+var KEY = 'mawaid.v1';
+var S = { appointments: [], seq: 0, seedDate: TODAY };
+var storageBroken = false;
+
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ storageBroken = true; }
+}
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return false;
+    var o = JSON.parse(raw);
+    if(o && Array.isArray(o.appointments)){ S = o; return true; }
+  } catch(e){ storageBroken = true; }
+  return false;
+}
+
+function demoAppointments(){
+  var base = TODAY, tm = dayISO(1);
+  var rows = [
+    ['أحمد سمير',      '01012345678', base, '11:00', 'hair',  'done'   ],
+    ['محمود عبد الله', '01123456789', base, '12:30', 'both',  'done'   ],
+    ['مصطفى كامل',     '01234567890', base, '14:00', 'hair',  'arrived'],
+    ['كريم فؤاد',      '01098765432', base, '15:30', 'beard', 'cancelled'],
+    ['هشام رمضان',     '01555667788', base, '17:00', 'both',  'booked' ],
+    ['يوسف عماد',      '01199887766', base, '18:30', 'mask',  'booked' ],
+    ['عمرو شعبان',     '01233445566', base, '19:00', 'hair',  'booked' ],
+    ['طارق منير',      '01011223344', tm,   '12:00', 'hair',  'booked' ],
+    ['سيد إبراهيم',    '01277889900', tm,   '16:00', 'both',  'booked' ],
+    ['عبد الرحمن فتحي','01566778899', tm,   '17:30', 'dye',   'booked' ]
+  ];
+  return rows.map(function(r, i){
+    return {
+      id: 'a' + (i+1),
+      name: r[0], phone: r[1], date: r[2], time: r[3],
+      serviceId: r[4], price: service(r[4]).price,
+      status: r[5], source: 'shop'
+    };
+  });
+}
+
+function seedDemo(){
+  var rows = demoAppointments();
+  S = { appointments: rows, seq: rows.length, seedDate: TODAY };
+  persist();
+}
+
+/* ============================ حالة الواجهة ============================ */
+var U = {
+  screen: 'today',
+  remindMode: 'today',
+  remindSel: null,
+  newDate: TODAY,
+  newForm: { name:'', phone:'', service:'hair', time:'' },
+  bookDay: 1,
+  bookSlot: null,
+  bookForm: { name:'', phone:'', service:'hair' },
+  error: '',
+  success: null,
+  resetArmed: false
+};
+
+/* ============================ رسائل الواتساب ============================ */
+function messageFor(a){
+  var svc = service(a.serviceId);
+  var when = (a.date === TODAY) ? 'النهاردة' : (a.date === dayISO(1) ? 'بكرة ' + dateLabel(a.date) : dateLabel(a.date));
+  return 'أهلاً يا ' + a.name + '،\n'
+       + 'بنأكدلك ميعادك ' + when + ' الساعة ' + timeLabel(a.time) + ' في ' + SHOP.name + '.\n'
+       + 'الخدمة: ' + svc.name + ' — ' + ar(svc.price) + ' ج.\n'
+       + 'لو مش هتقدر تيجي كلمنا على ' + ar(SHOP.phone) + ' ونأجّله لك.\n'
+       + 'مستنيينك، وشكراً.';
+}
+function shopDigits(){
+  var d = digits(SHOP.phone);
+  if(d.charAt(0) === '0') d = d.slice(1);
+  return '2' + d;
+}
+function bookingToShopLink(b){
+  var svc = service(b.serviceId);
+  var txt = 'حجز جديد من شاشة الزبون:\n'
+          + 'الاسم: ' + b.name + '\n'
+          + 'الموبايل: ' + ar(b.phone) + '\n'
+          + 'الميعاد: ' + shortDay(b.date) + ' ' + dateLabel(b.date) + ' الساعة ' + timeLabel(b.time) + '\n'
+          + 'الخدمة: ' + svc.name + ' — ' + ar(svc.price) + ' ج';
+  return 'https://wa.me/' + shopDigits() + '?text=' + encodeURIComponent(txt);
+}
+function waLink(a){
+  var d = digits(a.phone);
+  if(d.charAt(0) === '0') d = d.slice(1);
+  return 'https://wa.me/2' + d + '?text=' + encodeURIComponent(messageFor(a));
+}
+
+/* ============================ أيقونات ============================ */
+var ICON = {
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 4-2 5-2 5h16s-2-1-2-5"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+var TABS = [
+  { id:'today',   label:'النهاردة', icon:'today' },
+  { id:'new',     label:'حجز',      icon:'plus'  },
+  { id:'remind',  label:'تذكير',    icon:'bell'  },
+  { id:'book',    label:'الزبون',   icon:'user'  },
+  { id:'summary', label:'الملخص',   icon:'chart' }
+];
+
+/* ============================ شاشة ١: النهاردة ============================ */
+function aptCard(a){
+  var svc = service(a.serviceId), st = ST[a.status], acts = '';
+  if(a.status === 'booked'){
+    acts = '<button class="btn" data-act="status" data-id="'+a.id+'" data-val="arrived">جه</button>'
+         + '<button class="btn" data-act="status" data-id="'+a.id+'" data-val="done">خلص</button>'
+         + '<button class="btn btn-ghost" data-act="status" data-id="'+a.id+'" data-val="cancelled">ملغي</button>';
+  } else if(a.status === 'arrived'){
+    acts = '<button class="btn" data-act="status" data-id="'+a.id+'" data-val="done">خلص</button>'
+         + '<button class="btn btn-ghost" data-act="status" data-id="'+a.id+'" data-val="cancelled">ملغي</button>';
+  } else {
+    acts = '<button class="btn" data-act="status" data-id="'+a.id+'" data-val="booked">رجّع</button>';
+  }
+  return '<article class="apt">'
+    + '<div class="apt-time">'+timeLabel(a.time)+'</div>'
+    + '<div>'
+    +   '<div class="apt-top"><span class="apt-name">'+esc(a.name)+'</span><span class="chip '+st.cls+'">'+st.label+'</span></div>'
+    +   '<div class="apt-meta">'+svc.name+' · '+ar(svc.price)+' ج</div>'
+    +   '<div class="apt-phone"><a href="tel:'+digits(a.phone)+'">'+ar(a.phone)+'</a>'
+    +     (a.source === 'customer' ? '<span class="tag">حجز لوحده</span>' : '')+'</div>'
+    +   '<div class="apt-acts">'+acts
+    +     (a.status === 'booked' ? '<button class="btn btn-wa" data-act="goRemind" data-id="'+a.id+'">تذكير</button>' : '')
+    +   '</div>'
+    + '</div>'
+    + '</article>';
+}
+
+function todayHTML(){
+  var list = S.appointments.filter(function(a){ return a.date === TODAY; }).sort(byTime);
+  var money = list.filter(function(a){ return a.status === 'done'; })
+                  .reduce(function(s,a){ return s + a.price; }, 0);
+  var came = list.filter(function(a){ return a.status === 'done' || a.status === 'arrived'; }).length;
+
+  var body = list.length
+    ? list.map(aptCard).join('')
+    : '<div class="empty">مفيش مواعيد النهاردة لسه.<br><button class="btn btn-primary" data-act="go" data-val="new" style="margin-top:10px">احجز ميعاد جديد</button></div>';
+
+  return '<div class="hero">'
+      +   '<div><div class="hero-num">'+ar(list.length)+'</div><div class="hero-lbl">مواعيد النهاردة</div></div>'
+      +   '<div class="hero-sep"></div>'
+      +   '<div><div class="hero-num">'+ar(came)+' من '+ar(list.length)+'</div><div class="hero-lbl">اللي حضروا</div></div>'
+      + '</div>'
+      + '<div class="sec-head"><h2>المواعيد بالساعة</h2>'
+      +   '<button class="link-btn" data-act="go" data-val="new">+ ميعاد جديد</button></div>'
+      + body
+      + '<p class="hint">اضغط «جه» لما الزبون يوصل، و«خلص» بعد ما الخدمة تخلص، والفلوس تتحسب في الملخص.</p>';
+}
+
+/* ============================ شاشة ٢: حجز ميعاد جديد ============================ */
+function newHTML(){
+  var f = U.newForm;
+  var taken = takenFor(U.newDate);
+  var slots = allSlots();
+  if(!f.time){
+    var free = slots.filter(function(t){ return !taken[t]; });
+    f.time = free.length ? free[0] : '';
+  }
+  var opts = slots.map(function(t){
+    var busy = !!taken[t];
+    return '<option value="'+t+'"'+(f.time === t ? ' selected' : '')+(busy ? ' disabled' : '')+'>'
+         + timeLabel(t) + (busy ? ' — محجوز' : '') + '</option>';
+  }).join('');
+
+  var dayOpts = [0,1,2].map(function(n){
+    var d = dayISO(n);
+    return '<option value="'+d+'"'+(U.newDate === d ? ' selected' : '')+'>'+shortDay(d)+' — '+dateLabel(d)+'</option>';
+  }).join('');
+
+  var svcOpts = SERVICES.map(function(s){
+    return '<option value="'+s.id+'"'+(f.service === s.id ? ' selected' : '')+'>'+s.name+' — '+ar(s.price)+' ج</option>';
+  }).join('');
+
+  var ok = '';
+  if(U.success){
+    ok = '<div class="ok-card">'
+      + '<div class="ok-head"><span class="ok-check">✓</span> اتحفظ الميعاد</div>'
+      + '<div class="ok-line">'+esc(U.success.name)+' — '+shortDay(U.success.date)+' الساعة '+timeLabel(U.success.time)+'</div>'
+      + '<div class="ok-line">'+service(U.success.serviceId).name+' · '+ar(service(U.success.serviceId).price)+' ج</div>'
+      + '<div style="display:flex;gap:8px;margin-top:10px">'
+      +   '<button class="btn btn-primary" data-act="newAgain" style="flex:1">احجز ميعاد تاني</button>'
+      +   '<button class="btn" data-act="go" data-val="today" style="flex:1">مواعيد النهاردة</button>'
+      + '</div></div>';
+  }
+
+  var head = '<h2 class="screen-title">حجز ميعاد جديد</h2>';
+  if(U.success){
+    return head
+      + '<p class="screen-sub">الميعاد اتحفظ في مواعيد المحل.</p>'
+      + ok
+      + '<p class="hint">الساعة دي اتشالت من المتاح في شاشة الزبون.</p>';
+  }
+  return head
+    + '<p class="screen-sub">اكتب بيانات الزبون واختار ساعة فاضية.</p>'
+    + '<div class="card">'
+    + '<label class="field"><span>اسم الزبون</span>'
+    +   '<input id="f-name" type="text" value="'+esc(f.name)+'" placeholder="مثال: أحمد سمير" autocomplete="off"></label>'
+    + '<label class="field"><span>رقم الموبايل</span>'
+    +   '<input id="f-phone" type="tel" inputmode="tel" value="'+esc(f.phone)+'" placeholder="٠١٠١٢٣٤٥٦٧٨"></label>'
+    + '<label class="field"><span>الخدمة</span><select id="f-service">'+svcOpts+'</select></label>'
+    + '<label class="field"><span>اليوم</span><select id="f-date">'+dayOpts+'</select></label>'
+    + '<label class="field"><span>الساعة</span><select id="f-time">'+opts+'</select></label>'
+    + (U.error ? '<p class="err">'+esc(U.error)+'</p>' : '')
+    + '<button class="btn btn-primary btn-block" data-act="saveNew">احفظ الميعاد</button>'
+    + '</div>'
+    + '<p class="hint">الساعات المحجوزة بتظهر مقفولة، والساعة اللي تختارها بتتشال من المتاح في شاشة الزبون.</p>';
+}
+
+/* ============================ شاشة ٣: تذكير ============================ */
+function remindHTML(){
+  var isToday = U.remindMode === 'today';
+  var date = isToday ? TODAY : dayISO(1);
+  var list = S.appointments.filter(function(a){ return a.date === date && a.status === 'booked'; }).sort(byTime);
+  var sel = null;
+  for(var i=0;i<list.length;i++){ if(list[i].id === U.remindSel) sel = list[i]; }
+  if(!sel && list.length) sel = list[0];
+
+  var modeChips = '<div class="chips">'
+    + '<button class="chip-btn '+(isToday ? 'on' : '')+'" data-act="remindMode" data-val="today">مواعيد النهاردة</button>'
+    + '<button class="chip-btn '+(!isToday ? 'on' : '')+'" data-act="remindMode" data-val="tomorrow">مواعيد بكرة</button>'
+    + '</div>';
+
+  var picker = '';
+  if(list.length){
+    picker = '<div class="chips" style="flex-wrap:wrap">'
+      + list.map(function(a){
+          var on = sel && a.id === sel.id;
+          return '<button class="chip-btn '+(on ? 'on' : '')+'" style="flex:0 0 auto;padding:0 12px" '
+               + 'data-act="remindPick" data-id="'+a.id+'">'+esc(a.name.split(' ')[0])+' · '+timeLabel(a.time)+'</button>';
+        }).join('')
+      + '</div>';
+  }
+
+  var msgCard = '';
+  if(sel){
+    msgCard = '<div class="wa-card">'
+      + '<div class="wa-head">واتساب · رسالة جاهزة لـ '+esc(sel.name)+'</div>'
+      + '<div class="wa-body">'+esc(messageFor(sel))+'</div>'
+      + '<div class="wa-acts">'
+      +   '<a class="btn btn-primary btn-link" href="'+waLink(sel)+'" target="_blank" rel="noopener">افتح واتساب</a>'
+      +   '<button class="btn" data-act="copy" data-id="'+sel.id+'">انسخ الرسالة</button>'
+      + '</div></div>';
+  }
+
+  var bulk = '';
+  if(!isToday && list.length){
+    bulk = '<div class="sec-head"><h2>كل رسايل بكرة</h2><span style="font-size:12px;color:#6b6462">'+ar(list.length)+' رسالة</span></div>'
+      + '<div class="remind-list">'
+      + list.map(function(a){
+          return '<div class="remind-row">'
+            + '<div><div class="rn">'+esc(a.name)+'</div><div class="rt">'+timeLabel(a.time)+' · '+service(a.serviceId).name+'</div></div>'
+            + '<div class="sp">'
+            +   '<a class="btn btn-wa btn-link" href="'+waLink(a)+'" target="_blank" rel="noopener">واتساب</a>'
+            +   '<button class="btn" data-act="copy" data-id="'+a.id+'">انسخ</button>'
+            + '</div></div>';
+        }).join('')
+      + '</div>';
+  }
+
+  var empty = list.length ? '' : '<div class="empty">مفيش مواعيد '+(isToday ? 'النهاردة' : 'بكرة')+' تتذكّر.</div>';
+
+  return '<h2 class="screen-title">تذكير الزباين</h2>'
+    + '<p class="screen-sub">اختار الزبون، والرسالة بتتكتب لوحدها بالعامية. ابعتّها بضغطة.</p>'
+    + modeChips + empty + picker + msgCard + bulk
+    + '<p class="hint">الرسالة بتتفتح في واتساب على رقم الزبون نفسه، وإنت اللي بتضغط «إرسال» جوه واتساب.</p>';
+}
+
+/* ============================ شاشة ٤: الزبون ============================ */
+function bookHTML(){
+  var date = dayISO(U.bookDay);
+  var taken = takenFor(date);
+  var slots = allSlots();
+  var freeCount = slots.filter(function(t){ return !taken[t]; }).length;
+
+  var dayChips = '<div class="chips">'
+    + [1,2].map(function(n){
+        var d = dayISO(n);
+        return '<button class="chip-btn '+(U.bookDay === n ? 'on' : '')+'" data-act="bookDay" data-val="'+n+'">'
+             + shortDay(d) + '</button>';
+      }).join('')
+    + '</div>';
+
+  var grid = '<div class="slots">'
+    + slots.map(function(t){
+        var busy = !!taken[t];
+        var cls = busy ? 'slot taken' : (U.bookSlot === t ? 'slot sel' : 'slot');
+        return '<button class="'+cls+'"'+(busy ? ' disabled' : '')+' data-act="pickSlot" data-val="'+t+'">'
+             + timeLabel(t) + '</button>';
+      }).join('')
+    + '</div>';
+
+  var form = '';
+  if(U.bookSlot){
+    form = '<div class="card" style="margin-top:14px">'
+      + '<div style="font-weight:700;margin-bottom:10px">الميعاد اللي اختارته: '+shortDay(date)+' الساعة '+timeLabel(U.bookSlot)+'</div>'
+      + '<label class="field"><span>الخدمة</span><select id="b-service">'+SERVICES.map(function(sv){
+          return '<option value="'+sv.id+'"'+(U.bookForm.service === sv.id ? ' selected' : '')+'>'+sv.name+' — '+ar(sv.price)+' ج</option>';
+        }).join('')+'</select></label>'
+      + '<label class="field"><span>اسمك</span><input id="b-name" type="text" value="'+esc(U.bookForm.name)+'" placeholder="اكتب اسمك" autocomplete="off"></label>'
+      + '<label class="field"><span>رقم الموبايل</span><input id="b-phone" type="tel" inputmode="tel" value="'+esc(U.bookForm.phone)+'" placeholder="٠١٠١٢٣٤٥٦٧٨"></label>'
+      + (U.error ? '<p class="err">'+esc(U.error)+'</p>' : '')
+      + '<button class="btn btn-primary btn-block" data-act="confirmBook">أكّد الحجز</button>'
+      + '<button class="btn btn-block" data-act="pickSlot" data-val="" style="margin-top:8px">غيّر الميعاد</button>'
+      + '</div>';
+  }
+
+  var ok = '';
+  if(U.success){
+    ok = '<div class="ok-card">'
+      + '<div class="ok-head"><span class="ok-check">✓</span> تم الحجز</div>'
+      + '<div class="ok-line">'+esc(U.success.name)+' — '+shortDay(U.success.date)+' الساعة '+timeLabel(U.success.time)+'</div>'
+      + '<div class="ok-line">'+service(U.success.serviceId).name+' · '+ar(service(U.success.serviceId).price)+' ج</div>'
+      + '<div class="ok-line" style="margin-top:6px;font-size:13px">محتاج تيجي قبلها بـ ٥ دقايق.</div>'
+      + '<a class="btn btn-wa btn-link btn-block" style="margin-top:10px" href="'+bookingToShopLink(U.success)+'" target="_blank" rel="noopener">ابعت الحجز للمحل على واتساب</a>'
+      + '<button class="btn btn-block" data-act="bookAgain" style="margin-top:8px">احجز ميعاد تاني</button>'
+      + '</div>';
+  }
+
+  var head = '<h2 class="screen-title">احجز ميعادك</h2>';
+  if(U.success){
+    return head
+      + '<p class="screen-sub">الحجز اتحفظ على الجهاز ده. ابعتّه للمحل على واتساب عشان يبقى عنده.</p>'
+      + ok;
+  }
+  return head
+    + '<p class="screen-sub">اختار اليوم والساعة اللي تناسبك. الحجز بيكمل لوحده من غير ما حد يرد عليك.</p>'
+    + dayChips
+    + '<div style="font-size:13px;color:#6b6462;margin:-4px 4px 10px">'+dateLabel(date)+' · '+ar(freeCount)+' ساعة فاضية من '+ar(slots.length)+'</div>'
+    + grid + form
+    + '<p class="hint">الساعات المشطوبة محجوزة خلاص. الميعاد اللي هتحجزه بيظهر فورًا في مواعيد المحل.</p>';
+}
+
+/* ============================ شاشة ٥: الملخص ============================ */
+function summaryHTML(){
+  var list = S.appointments.filter(function(a){ return a.date === TODAY; });
+  var done = list.filter(function(a){ return a.status === 'done'; });
+  var arrived = list.filter(function(a){ return a.status === 'arrived'; });
+  var cancelled = list.filter(function(a){ return a.status === 'cancelled'; });
+  var booked = list.filter(function(a){ return a.status === 'booked'; });
+  var money = done.reduce(function(s,a){ return s + a.price; }, 0);
+  var expected = booked.concat(arrived).reduce(function(s,a){ return s + a.price; }, 0);
+
+  var bySvc = {};
+  list.forEach(function(a){
+    if(a.status === 'cancelled') return;
+    var k = a.serviceId;
+    if(!bySvc[k]) bySvc[k] = { count:0, money:0 };
+    bySvc[k].count++;
+    if(a.status === 'done') bySvc[k].money += a.price;
+  });
+  var svcRows = Object.keys(bySvc).map(function(k){
+    var s = service(k), v = bySvc[k];
+    return '<div class="svc-row"><span>'+s.name+'</span><span style="color:#6b6462">'+ar(v.count)+' ميعاد</span>'
+         + '<span class="sp">'+ar(v.money)+' ج</span></div>';
+  }).join('');
+
+  var resetBtn = '<button class="btn btn-block '+(U.resetArmed ? 'btn-ghost' : '')+'" data-act="reset" style="margin-top:16px">'
+    + (U.resetArmed ? 'متأكد؟ اضغط تاني لمسح كل حاجة' : 'رجّع بيانات العرض') + '</button>';
+
+  return '<h2 class="screen-title">ملخص النهاردة</h2>'
+    + '<p class="screen-sub">'+dateLabel(TODAY)+'</p>'
+    + '<div class="stats">'
+    +   '<div class="stat"><div class="v">'+ar(list.length)+'</div><div class="l">كل المواعيد</div></div>'
+    +   '<div class="stat"><div class="v">'+ar(done.length + arrived.length)+'</div><div class="l">حضروا</div></div>'
+    +   '<div class="stat"><div class="v">'+ar(cancelled.length)+'</div><div class="l">ملغي</div></div>'
+    +   '<div class="stat"><div class="v">'+ar(booked.length)+'</div><div class="l">لسه جايين</div></div>'
+    +   '<div class="stat money"><div class="v">'+ar(money)+' ج</div><div class="l">اتقبض فعلاً ('+ar(done.length)+' ميعاد خلص)</div></div>'
+    + '</div>'
+    + '<div class="sec-head"><h2>حسب الخدمة</h2></div>'
+    + '<div class="card">'+(svcRows || '<div style="color:#6b6462;font-size:14px">مفيش بيانات</div>')+'</div>'
+    + '<p class="hint">متوقع من اللي لسه جايين: '+ar(expected)+' ج.</p>'
+    + resetBtn
+    + '<p class="hint">البيانات التجريبية معمولة على يوم '+dateLabel(S.seedDate)+'. لو فتحت الملف يوم تاني اضغط «رجّع بيانات العرض» عشان تتملي من جديد.</p>';
+}
+
+/* ============================ الرندر ============================ */
+var RENDER = { today: todayHTML, new: newHTML, remind: remindHTML, book: bookHTML, summary: summaryHTML };
+
+function tabsHTML(){
+  return TABS.map(function(t){
+    return '<button class="tab '+(U.screen === t.id ? 'on' : '')+'" data-act="go" data-val="'+t.id+'">'
+      + '<span class="ico">'+ICON[t.icon]+'</span><span>'+t.label+'</span></button>';
+  }).join('');
+}
+
+function render(){
+  document.getElementById('shopName').textContent = SHOP.name;
+  document.getElementById('brandDate').textContent = dateLabel(TODAY);
+  document.getElementById('tabs').innerHTML = tabsHTML();
+  var warn = storageBroken
+    ? '<div class="warn">المتصفح ده رافض يخزّن البيانات، فالمواعيد هتتمسح أول ما تقفل الصفحة. جرّب تفتح الملف من متصفح تاني (Chrome أو Safari).</div>'
+    : '';
+  document.getElementById('view').innerHTML = warn + RENDER[U.screen]();
+}
+
+var lastScreen = null;
+function paint(scrollTop){
+  render();
+  if(scrollTop) window.scrollTo(0,0);
+}
+
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+
+/* ============================ التنقل ============================ */
+function setScreen(id){
+  U.screen = id;
+  U.error = '';
+  U.success = null;
+  U.resetArmed = false;
+  if(id === 'book') { U.bookSlot = null; U.bookForm = { name:'', phone:'', service:'hair' }; }
+  if(id === 'remind') { U.remindMode = 'today'; U.remindSel = null; }
+  if(id === 'new') { U.newForm = { name:'', phone:'', service:'hair', time:'' }; U.newDate = TODAY; }
+  if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+  paint(true);
+}
+
+function goHash(){
+  var id = (location.hash || '').replace('#','');
+  if(RENDER[id]){ U.screen = id; paint(true); }
+}
+
+/* ============================ الأحداث ============================ */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if(!el) return;
+  var act = el.getAttribute('data-act');
+  var id  = el.getAttribute('data-id');
+  var val = el.getAttribute('data-val');
+
+  if(act === 'go'){ setScreen(val); return; }
+
+  if(act === 'goRemind'){
+    U.screen = 'remind'; U.remindMode = 'today'; U.remindSel = id;
+    if(location.hash !== '#remind') history.replaceState(null,'','#remind');
+    paint(true); return;
+  }
+
+  if(act === 'status'){
+    for(var i=0;i<S.appointments.length;i++){
+      if(S.appointments[i].id === id){ S.appointments[i].status = val; break; }
+    }
+    persist(); paint(false);
+    var lbl = ST[val].label;
+    toast(val === 'booked' ? 'الميعاد رجع «جاي»' : 'الحالة اتغيرت لـ «'+lbl+'»');
+    return;
+  }
+
+  if(act === 'remindMode'){ U.remindMode = val; U.remindSel = null; paint(false); return; }
+  if(act === 'remindPick'){ U.remindSel = id; paint(false); return; }
+
+  if(act === 'copy'){
+    var a = null;
+    for(var j=0;j<S.appointments.length;j++){ if(S.appointments[j].id === id) a = S.appointments[j]; }
+    if(!a) return;
+    copyText(messageFor(a));
+    return;
+  }
+
+  if(act === 'saveNew'){
+    var f = U.newForm;
+    var name = (f.name || '').trim();
+    var phone = digits(f.phone);
+    U.error = '';
+    if(name.length < 3){ U.error = 'اكتب اسم الزبون (٣ حروف على الأقل).'; }
+    else if(!/^01[0125][0-9]{8}$/.test(phone)){ U.error = 'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.'; }
+    else if(!f.time){ U.error = 'اختار ساعة فاضية.'; }
+    else if(takenFor(U.newDate)[f.time]){ U.error = 'الساعة دي محجوزة خلاص، اختار غيرها.'; }
+    if(U.error){ paint(false); return; }
+
+    var svc = service(f.service);
+    S.appointments.push({
+      id:'a' + (++S.seq), name:name, phone:phone, date:U.newDate, time:f.time,
+      serviceId:svc.id, price:svc.price, status:'booked', source:'shop'
+    });
+    persist();
+    U.success = { name:name, date:U.newDate, time:f.time, serviceId:svc.id };
+    U.newForm = { name:'', phone:'', service:f.service, time:'' };
+    U.error = '';
+    paint(true);
+    toast('اتحفظ الميعاد');
+    return;
+  }
+
+  if(act === 'newAgain'){
+    U.success = null; U.error = ''; U.newForm = { name:'', phone:'', service:'hair', time:'' };
+    paint(true); return;
+  }
+
+  if(act === 'bookDay'){ U.bookDay = +val; U.bookSlot = null; U.error = ''; U.success = null; paint(false); return; }
+  if(act === 'pickSlot'){ U.bookSlot = val || null; U.error = ''; U.success = null; paint(false); return; }
+
+  if(act === 'confirmBook'){
+    var bf = U.bookForm;
+    var bname = (bf.name || '').trim();
+    var bphone = digits(bf.phone);
+    U.error = '';
+    if(!U.bookSlot){ U.error = 'اختار ساعة الأول.'; }
+    else if(bname.length < 3){ U.error = 'اكتب اسمك (٣ حروف على الأقل).'; }
+    else if(!/^01[0125][0-9]{8}$/.test(bphone)){ U.error = 'رقمك لازم يكون ١١ رقم ويبدأ بـ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.'; }
+    else if(takenFor(dayISO(U.bookDay))[U.bookSlot]){ U.error = 'الساعة دي اتحجزت للأسف، اختار غيرها.'; }
+    if(U.error){ paint(false); return; }
+
+    var bsvc = service(U.bookForm.service);
+    S.appointments.push({
+      id:'a' + (++S.seq), name:bname, phone:bphone, date:dayISO(U.bookDay), time:U.bookSlot,
+      serviceId:bsvc.id, price:bsvc.price, status:'booked', source:'customer'
+    });
+    persist();
+    U.success = { name:bname, date:dayISO(U.bookDay), time:U.bookSlot, serviceId:bsvc.id };
+    U.bookSlot = null;
+    U.bookForm = { name:'', phone:'', service:'hair' };
+    U.error = '';
+    paint(true);
+    toast('تم الحجز');
+    return;
+  }
+
+  if(act === 'bookAgain'){ U.success = null; U.error = ''; U.bookSlot = null; paint(true); return; }
+
+  if(act === 'reset'){
+    if(!U.resetArmed){ U.resetArmed = true; paint(false); return; }
+    seedDemo(); U.resetArmed = false; U.success = null; U.error = '';
+    paint(true); toast('رجعت بيانات العرض');
+    return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.id === 'f-name')  U.newForm.name  = t.value;
+  if(t.id === 'f-phone') U.newForm.phone = t.value;
+  if(t.id === 'b-name')  U.bookForm.name = t.value;
+  if(t.id === 'b-phone') U.bookForm.phone = t.value;
+  if(t.id === 'b-service') U.bookForm.service = t.value;
+});
+
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.id === 'f-service'){ U.newForm.service = t.value; }
+  if(t.id === 'b-service'){ U.bookForm.service = t.value; }
+  if(t.id === 'f-time'){ U.newForm.time = t.value; }
+  if(t.id === 'f-date'){
+    U.newForm.date = t.value; U.newDate = t.value; U.newForm.time = '';
+    U.error = ''; U.success = null; paint(false);
+  }
+});
+
+window.addEventListener('hashchange', goHash);
+
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('اتنقلت الرسالة'); })
+      .catch(function(){ fallbackCopy(text); });
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  toast(ok ? 'اتنقلت الرسالة' : 'معلش، انسخها بإيدك من الكارت');
+}
+
+/* ============================ التشغيل ============================ */
+if(!load()) seedDemo();
+var CUSTOMER_MODE = /(^|[?&])mode=customer(&|=|$)/.test(location.search);
+var startId = (location.hash || '').replace('#','');
+if(RENDER[startId]) U.screen = startId;
+if(CUSTOMER_MODE){
+  U.screen = 'book';
+  document.getElementById('tabs').style.display = 'none';
+  document.querySelector('.app').style.paddingBottom = '18px';
+  document.querySelector('.demo-badge').textContent = 'حجز الزبون';
+}
+paint(false);
+</script>
+</body>
+</html>
